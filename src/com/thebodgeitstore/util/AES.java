@@ -135,6 +135,7 @@ import javax.crypto.spec.SecretKeySpec;
             for (int i = 0; i < b.length; i++){
               int index = i * 2;
               int v = Integer.parseInt(s.substring(index, index + 2), 16);
+              // codeql[java/tainted-numeric-cast] - value is bounded to [0,255] by parsing exactly 2 hex digits with radix 16; narrowing to byte is intentional and correct for hex-to-byte conversion
               b[i] = (byte)v;
             }
             return b;
