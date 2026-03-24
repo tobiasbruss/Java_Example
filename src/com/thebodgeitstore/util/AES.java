@@ -6,6 +6,7 @@ import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.security.NoSuchProviderException;
+import java.security.SecureRandom;
 import java.security.spec.InvalidParameterSpecException;
 import java.util.Arrays;
 import java.util.regex.Pattern;
@@ -48,7 +49,9 @@ import javax.crypto.spec.SecretKeySpec;
            byte[] bText = keyText.getBytes();
            SecretKey secretKey = new SecretKeySpec(bText, "AES");
            Cipher c2 = Cipher.getInstance("AES/CBC/NoPadding");
-           c2.init(Cipher.ENCRYPT_MODE, secretKey, new IvParameterSpec(ivBytes));
+           byte[] randomIV = new byte[KEY_SIZE_BITS / 8];
+           new SecureRandom().nextBytes(randomIV);
+           c2.init(Cipher.ENCRYPT_MODE, secretKey, new IvParameterSpec(randomIV));
            bText = c2.doFinal(bText);
            key = new SecretKeySpec(bText, "AES");
        }
