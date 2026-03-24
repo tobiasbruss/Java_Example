@@ -44,11 +44,11 @@ import javax.crypto.spec.SecretKeySpec;
            return byteArrayToHexString(key.getEncoded());
        }
        
-       public void setCrtKey(String keyText) throws InvalidKeyException, IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException{
+       public void setCrtKey(String keyText) throws InvalidKeyException, IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException{
            byte[] bText = keyText.getBytes();
            SecretKey secretKey = new SecretKeySpec(bText, "AES");
-           Cipher c2 = Cipher.getInstance("AES/ECB/NoPadding");
-           c2.init(Cipher.ENCRYPT_MODE, secretKey);
+           Cipher c2 = Cipher.getInstance("AES/CBC/NoPadding");
+           c2.init(Cipher.ENCRYPT_MODE, secretKey, new IvParameterSpec(ivBytes));
            bText = c2.doFinal(bText);
            key = new SecretKeySpec(bText, "AES");
        }
