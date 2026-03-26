@@ -144,7 +144,7 @@
 				// Load the user data
 				c.prepareStatement("INSERT INTO Users (name, type, password) VALUES ('user1@thebodgeitstore.com', 'USER', '" + getRndPassword() + "')").execute();
 				c.prepareStatement("INSERT INTO Users (name, type, password) VALUES ('admin@thebodgeitstore.com', 'ADMIN', '" + getRndPassword() + "')").execute();
-				c.prepareStatement("INSERT INTO Users (name, type, password, currentbasketid) VALUES ('test@thebodgeitstore.com', 'USER', 'password', 1)").execute(); // Ok, so this one is easy:)
+				c.prepareStatement("INSERT INTO Users (name, type, password, currentbasketid) VALUES ('test@thebodgeitstore.com', 'USER', '" + getRndPassword() + "', 1)").execute();
 
 				// Baskets table
 				c.prepareStatement("CREATE CACHED TABLE Baskets (" +
