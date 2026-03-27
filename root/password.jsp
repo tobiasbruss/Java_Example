@@ -1,4 +1,19 @@
-<%@ page import="java.sql.*" %>
+<%@ page import="java.sql.*, java.security.MessageDigest" %>
+<%!
+private String hashPassword(String password) {
+    try {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] hash = md.digest(password.getBytes("UTF-8"));
+        StringBuilder sb = new StringBuilder();
+        for (byte b : hash) {
+            sb.append(String.format("%02x", b));
+        }
+        return sb.toString();
+    } catch (Exception e) {
+        throw new RuntimeException("Failed to hash password", e);
+    }
+}
+%>
 
 <%@ include file="/dbconnection.jspf" %>
 <jsp:include page="/header.jsp"/>
@@ -21,7 +36,7 @@ if (password1 != null && password1.length() > 0) {
 		Statement stmt = conn.createStatement();
 		ResultSet rs = null;
 		try {
-			stmt.executeQuery("UPDATE Users set password= '" + password1 + "' where name = '" + username + "'");
+			stmt.executeQuery("UPDATE Users set password= '" + hashPassword(password1) + "' where name = '" + username + "'");
 			
 			okresult = "Your password has been changed";
 

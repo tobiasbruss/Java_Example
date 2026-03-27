@@ -1,4 +1,19 @@
-<%@ page import="java.sql.*" %>
+<%@ page import="java.sql.*, java.security.MessageDigest" %>
+<%!
+private String hashPassword(String password) {
+    try {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] hash = md.digest(password.getBytes("UTF-8"));
+        StringBuilder sb = new StringBuilder();
+        for (byte b : hash) {
+            sb.append(String.format("%02x", b));
+        }
+        return sb.toString();
+    } catch (Exception e) {
+        throw new RuntimeException("Failed to hash password", e);
+    }
+}
+%>
 
 <%@ include file="/dbconnection.jspf" %>
 
@@ -26,8 +41,8 @@ if (request.getMethod().equals("POST") && username != null) {
 		Statement stmt = conn.createStatement();
 		ResultSet rs = null;
 		try {
-			stmt.executeQuery("INSERT INTO Users (name, type, password) VALUES ('" + username + "', 'USER', '" + password1 + "')");
-			rs = stmt.executeQuery("SELECT * FROM Users WHERE (name = '" + username + "' AND password = '" + password1 + "')");
+			stmt.executeQuery("INSERT INTO Users (name, type, password) VALUES ('" + username + "', 'USER', '" + hashPassword(password1) + "')");
+			rs = stmt.executeQuery("SELECT * FROM Users WHERE (name = '" + username + "' AND password = '" + hashPassword(password1) + "')");
 			rs.next();
 			userid =  "" + rs.getInt("userid"); 
 
